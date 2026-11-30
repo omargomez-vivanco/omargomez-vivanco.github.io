@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cybersecurity projects by Omar Gomez-Vivanco, including a QR scanner and two analyst workbenches."
+    />
+    <title>Projects | Omar Gomez-Vivanco</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // Keep the default theme if storage is unavailable.
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+    <script defer src="project-previews.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="network-canvas" data-network-canvas aria-hidden="true"></canvas>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html#intro"><span class="brand-mark" aria-hidden="true">OG</span> Omar Gomez-Vivanco</a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        <nav id="site-nav" aria-label="Main navigation" class="site-nav">
+          <a href="projects.html" aria-current="page">Projects</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="index.html#education">Education</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+        >Light mode</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div id="intro" class="projects-heading">
+        <div class="container">
+          <h1>Projects<span>.</span></h1>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="scan-before-you-tap">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="scan-before-you-tap">Scan Before You Tap</h2>
+            <h3>What it&rsquo;s for</h3>
+            <p>A mobile-friendly QR scanner that previews the destination before you open it and flags common URL warning signs. Camera scans and uploaded photos are processed on your device.</p>
+            <h3>How it&rsquo;s useful</h3>
+            <p>When you scan a QR code on a parking meter, flyer, or menu, you can inspect the destination and spot obvious warning signs before deciding whether to open it.</p>
+            <div class="button-row">
+              <a class="button primary" href="https://github.com/omargomez-vivanco/scan-before-you-tap" target="_blank" rel="noreferrer">View on GitHub</a>
+              <a class="button secondary" href="https://omargomez-vivanco.github.io/scan-before-you-tap/" target="_blank" rel="noreferrer">Try the demo</a>
+            </div>
+          </div>
+          <figure class="project-feature-media">
+            <img src="images/scan-before-you-tap.png" width="1180" height="850" alt="QR scanner showing a decoded URL and its destination preview" />
+            <video data-src="images/scan-before-you-tap.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section muted-section" aria-labelledby="soc-triage-workbench">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="soc-triage-workbench">SOC Triage Workbench</h2>
+            <h3>What it&rsquo;s for</h3>
+            <p>A browser-based workbench for investigating suspicious sign-ins, recording evidence, and previewing or exporting analyst handoffs.</p>
+            <h3>How it&rsquo;s useful</h3>
+            <p>Analysts and students can turn a sign-in alert into an organized investigation and leave a clear record for the next analyst.</p>
+            <div class="button-row">
+              <a class="button primary" href="https://github.com/omargomez-vivanco/soc-triage-workbench" target="_blank" rel="noreferrer">View on GitHub</a>
+              <a class="button secondary" href="https://omargomez-vivanco.github.io/soc-triage-workbench/" target="_blank" rel="noreferrer">Try the demo</a>
+            </div>
+          </div>
+          <figure class="project-feature-media">
+            <img src="images/soc-triage-workbench.png" width="1265" height="1373" alt="Suspicious sign-in investigation with sample evidence and the analyst handoff panel" loading="lazy" />
+            <video data-src="images/soc-triage-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="mobile-assessment-workbench">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="mobile-assessment-workbench">Mobile Assessment Workbench</h2>
+            <h3>What it&rsquo;s for</h3>
+            <p>A Flask workbench for comparing baseline and retest builds of an Android or iOS app, reviewing security settings and log evidence, and exporting Markdown assessment reports.</p>
+            <h3>How it&rsquo;s useful</h3>
+            <p>Reviewers can see which security settings changed between builds and document findings developers can act on.</p>
+            <div class="button-row">
+              <a class="button primary" href="https://github.com/omargomez-vivanco/mobile-assessment-workbench" target="_blank" rel="noreferrer">View on GitHub</a>
+              <a class="button secondary" href="https://omargomez-vivanco.github.io/mobile-assessment-workbench/" target="_blank" rel="noreferrer">Try the demo</a>
+            </div>
+          </div>
+          <figure class="project-feature-media">
+            <img src="images/mobile-assessment-workbench.png" width="1568" height="790" alt="Android and iOS sample build comparisons showing baseline and retest security settings" loading="lazy" />
+            <video data-src="images/mobile-assessment-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>© <span data-current-year></span> Omar Gomez-Vivanco</p>
+        <a href="#intro">Back to top</a>
+      </div>
+    </footer>
+  </body>
+</html>
