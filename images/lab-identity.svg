@@ -1,36 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <style>
+    @media (prefers-color-scheme: light) {
+      :root {
+        --back-start: #f6fbff;
+        --back-end: #dcefff;
+        --glow: #65bcdd;
+        --panel-start: #ffffff;
+        --panel-end: #eaf5fc;
+        --grid-ink: #397fa6;
+        --accents: #006587;
+        --connector: #407f9c;
+        --host: #fafdff;
+        --outline: #78a5bd;
+        --heading: #102543;
+        --secondary: #3b526d;
+      }
+    }
+  </style>
   <defs>
-    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#102a47"/><stop offset="1" stop-color="#050e1e"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#1d94b6" stop-opacity=".24"/><stop offset="1" stop-color="#1d94b6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#142e4a"/><stop offset="1" stop-color="#0b1b30"/></linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#83dfff" stroke-opacity=".11"/></pattern>
-    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#69e5ff" opacity=".4"/></pattern>
+    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--back-start, #102a47)"/><stop offset="1" stop-color="var(--back-end, #050e1e)"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="var(--glow, #1d94b6)" stop-opacity=".24"/><stop offset="1" stop-color="var(--glow, #1d94b6)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="var(--panel-start, #142e4a)"/><stop offset="1" stop-color="var(--panel-end, #0b1b30)"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="var(--grid-ink, #83dfff)" stroke-opacity=".11"/></pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--accents, #69e5ff)" opacity=".4"/></pattern>
   </defs>
   <path fill="url(#back)" d="M0 0h960v600H0z"/>
   <ellipse cx="490" cy="325" rx="510" ry="390" fill="url(#light)"/>
   <path fill="url(#grid)" d="M0 0h960v600H0z"/>
-  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="#56bedb" stroke-opacity=".45" stroke-width="2" fill="none"/>
+  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="var(--connector, #56bedb)" stroke-opacity=".45" stroke-width="2" fill="none"/>
   <path fill="url(#dots)" d="M814 48h94v28h-94zM52 528h88v24H52z"/>
   <g font-family="Inter, Segoe UI, sans-serif">
-    <text x="60" y="72" fill="#77e7ff" font-size="25" font-weight="700" letter-spacing="2">VIRTUAL LAB TOPOLOGY</text>
-    <rect x="60" y="101" width="840" height="401" rx="22" fill="#09192c" fill-opacity=".77" stroke="#377994" stroke-width="2"/>
-    <path d="M60 161h840" stroke="#377994" stroke-width="2"/>
-    <circle cx="88" cy="131" r="5" fill="#77e7ff"/><circle cx="106" cy="131" r="5" fill="#386783"/>
-    <text x="128" y="140" fill="#d7f3ff" font-size="25" font-weight="600">Proxmox host</text>
+    <text x="60" y="72" fill="var(--accents, #77e7ff)" font-size="25" font-weight="700" letter-spacing="2">VIRTUAL LAB TOPOLOGY</text>
+    <rect x="60" y="101" width="840" height="401" rx="22" fill="var(--host, #09192c)" fill-opacity=".77" stroke="var(--outline, #377994)" stroke-width="2"/>
+    <path d="M60 161h840" stroke="var(--outline, #377994)" stroke-width="2"/>
+    <circle cx="88" cy="131" r="5" fill="var(--accents, #77e7ff)"/><circle cx="106" cy="131" r="5" fill="var(--outline, #386783)"/>
+    <text x="128" y="140" fill="var(--heading, #d7f3ff)" font-size="25" font-weight="600">Proxmox host</text>
 
-    <path d="M309 241h50m-50 159h50M601 241h50m-50 159h50" stroke="#6addfa" stroke-width="3" fill="none"/>
-    <path d="M330 241v159m299-159v159" stroke="#4ca7c5" stroke-width="2" stroke-dasharray="5 7"/>
-    <g fill="#6addfa">
+    <path d="M309 241h50m-50 159h50M601 241h50m-50 159h50" stroke="var(--accents, #6addfa)" stroke-width="3" fill="none"/>
+    <path d="M330 241v159m299-159v159" stroke="var(--connector, #4ca7c5)" stroke-width="2" stroke-dasharray="5 7"/>
+    <g fill="var(--accents, #6addfa)">
       <circle cx="330" cy="241" r="4"/><circle cx="330" cy="400" r="4"/>
       <circle cx="629" cy="241" r="4"/><circle cx="629" cy="400" r="4"/>
     </g>
 
-    <g fill="url(#panel)" stroke="#3f87a6" stroke-width="2">
+    <g fill="url(#panel)" stroke="var(--outline, #3f87a6)" stroke-width="2">
       <rect x="84" y="187" width="225" height="108" rx="14"/><rect x="84" y="346" width="225" height="108" rx="14"/>
       <rect x="651" y="187" width="225" height="108" rx="14"/><rect x="651" y="346" width="225" height="108" rx="14"/>
     </g>
-    <rect x="359" y="187" width="242" height="267" rx="18" fill="url(#panel)" stroke="#74e5ff" stroke-width="2.5"/>
-    <g fill="none" stroke="#77e7ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="359" y="187" width="242" height="267" rx="18" fill="url(#panel)" stroke="var(--accents, #74e5ff)" stroke-width="2.5"/>
+    <g fill="none" stroke="var(--accents, #77e7ff)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <rect x="104" y="218" width="40" height="30" rx="4"/><path d="M124 248v9m-10 0h20m-24-28h28"/>
       <rect x="104" y="377" width="40" height="30" rx="4"/><path d="m112 385 6 5-6 5m13 0h10m-11 12v9m-10 0h20"/>
       <circle cx="683" cy="226" r="8"/><path d="M668 254v-5a15 15 0 0 1 30 0v5"/>
@@ -38,13 +56,13 @@
       <rect x="444" y="225" width="72" height="30" rx="6"/><rect x="444" y="263" width="72" height="30" rx="6"/><rect x="444" y="301" width="72" height="30" rx="6"/>
       <path d="M470 240h31m-31 38h31m-31 38h31"/>
     </g>
-    <g fill="#77e7ff"><circle cx="457" cy="240" r="3"/><circle cx="457" cy="278" r="3"/><circle cx="457" cy="316" r="3"/></g>
-    <g fill="#e2f7ff" font-size="24" font-weight="650">
+    <g fill="var(--accents, #77e7ff)"><circle cx="457" cy="240" r="3"/><circle cx="457" cy="278" r="3"/><circle cx="457" cy="316" r="3"/></g>
+    <g fill="var(--heading, #e2f7ff)" font-size="24" font-weight="650">
       <text x="157" y="239">Windows 11</text><text x="157" y="398">Kali Linux</text>
       <text x="718" y="249">Users</text><text x="718" y="408">Groups</text>
       <text x="480" y="377" text-anchor="middle">Domain controller</text>
     </g>
-    <g fill="#a9c8da" font-size="20">
+    <g fill="var(--secondary, #a9c8da)" font-size="20">
       <text x="157" y="265">Client VM</text><text x="157" y="424">Linux VM</text>
       <text x="480" y="409" text-anchor="middle">Windows Server</text>
     </g>

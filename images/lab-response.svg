@@ -1,38 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <style>
+    @media (prefers-color-scheme: light) {
+      :root {
+        --back-start: #f6fbff;
+        --back-end: #dcefff;
+        --glow: #65bcdd;
+        --panel-start: #ffffff;
+        --panel-end: #eaf5fc;
+        --grid-ink: #397fa6;
+        --accents: #006587;
+        --connector: #407f9c;
+        --banner: #eff8ff;
+        --heading: #102543;
+        --secondary: #3b526d;
+        --outline: #78a5bd;
+        --divider: #8eafc3;
+        --inset: #e4f2fc;
+        --body: #203e54;
+      }
+    }
+  </style>
   <defs>
-    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#102a47"/><stop offset="1" stop-color="#050e1e"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#1d94b6" stop-opacity=".24"/><stop offset="1" stop-color="#1d94b6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#142e4a"/><stop offset="1" stop-color="#0b1b30"/></linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#83dfff" stroke-opacity=".11"/></pattern>
-    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#69e5ff" opacity=".4"/></pattern>
+    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--back-start, #102a47)"/><stop offset="1" stop-color="var(--back-end, #050e1e)"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="var(--glow, #1d94b6)" stop-opacity=".24"/><stop offset="1" stop-color="var(--glow, #1d94b6)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="var(--panel-start, #142e4a)"/><stop offset="1" stop-color="var(--panel-end, #0b1b30)"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="var(--grid-ink, #83dfff)" stroke-opacity=".11"/></pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--accents, #69e5ff)" opacity=".4"/></pattern>
   </defs>
   <path fill="url(#back)" d="M0 0h960v600H0z"/>
   <ellipse cx="490" cy="325" rx="510" ry="390" fill="url(#light)"/>
   <path fill="url(#grid)" d="M0 0h960v600H0z"/>
-  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="#56bedb" stroke-opacity=".45" stroke-width="2" fill="none"/>
+  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="var(--connector, #56bedb)" stroke-opacity=".45" stroke-width="2" fill="none"/>
   <path fill="url(#dots)" d="M814 48h94v28h-94zM52 528h88v24H52z"/>
   <g font-family="Inter, Segoe UI, sans-serif">
-    <text x="60" y="72" fill="#77e7ff" font-size="25" font-weight="700" letter-spacing="2">ALERT INVESTIGATION</text>
-    <rect x="60" y="109" width="840" height="78" rx="16" fill="#142c44" stroke="#5dacc8" stroke-width="2"/>
-    <path d="m102 129 20 13v23H82v-23z" fill="#153954" stroke="#77e7ff" stroke-width="2"/>
-    <path d="M102 139v12m0 6v1" fill="none" stroke="#77e7ff" stroke-width="3" stroke-linecap="round"/>
-    <text x="144" y="157" fill="#e2f7ff" font-size="27" font-weight="650">Simulated alert</text>
-    <text x="874" y="156" text-anchor="end" fill="#a8ccde" font-size="22">Scenario review</text>
+    <text x="60" y="72" fill="var(--accents, #77e7ff)" font-size="25" font-weight="700" letter-spacing="2">ALERT INVESTIGATION</text>
+    <rect x="60" y="109" width="840" height="78" rx="16" fill="var(--banner, #142c44)" stroke="var(--connector, #5dacc8)" stroke-width="2"/>
+    <path d="m102 129 20 13v23H82v-23z" fill="var(--banner, #153954)" stroke="var(--accents, #77e7ff)" stroke-width="2"/>
+    <path d="M102 139v12m0 6v1" fill="none" stroke="var(--accents, #77e7ff)" stroke-width="3" stroke-linecap="round"/>
+    <text x="144" y="157" fill="var(--heading, #e2f7ff)" font-size="27" font-weight="650">Simulated alert</text>
+    <text x="874" y="156" text-anchor="end" fill="var(--secondary, #a8ccde)" font-size="22">Scenario review</text>
 
-    <g fill="url(#panel)" stroke="#3f87a6" stroke-width="2">
+    <g fill="url(#panel)" stroke="var(--outline, #3f87a6)" stroke-width="2">
       <rect x="60" y="216" width="257" height="288" rx="17"/>
       <rect x="352" y="216" width="256" height="288" rx="17"/>
       <rect x="643" y="216" width="257" height="288" rx="17"/>
     </g>
-    <path d="M61 280h255m37 0h254m37 0h255" fill="none" stroke="#315a74" stroke-width="2"/>
-    <g fill="#e2f7ff" font-size="25" font-weight="650"><text x="84" y="258">Event logs</text><text x="376" y="258">Event timeline</text><text x="667" y="258">Containment</text></g>
-    <g fill="none" stroke="#77e7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 280h255m37 0h254m37 0h255" fill="none" stroke="var(--divider, #315a74)" stroke-width="2"/>
+    <g fill="var(--heading, #e2f7ff)" font-size="25" font-weight="650"><text x="84" y="258">Event logs</text><text x="376" y="258">Event timeline</text><text x="667" y="258">Containment</text></g>
+    <g fill="none" stroke="var(--accents, #77e7ff)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="m84 326 6 5-6 5m0 60 6 5-6 5m0 60 6 5-6 5"/>
       <path d="M383 328v140"/>
       <path d="M673 312h20v20h-20zm0 70h20v20h-20zm0 70h20v20h-20z"/>
     </g>
-    <g fill="#112c43" stroke="#77e7ff" stroke-width="2.5"><circle cx="383" cy="327" r="6"/><circle cx="383" cy="397" r="6"/><circle cx="383" cy="467" r="6"/></g>
-    <g fill="#cce8f4" font-size="21">
+    <g fill="var(--inset, #112c43)" stroke="var(--accents, #77e7ff)" stroke-width="2.5"><circle cx="383" cy="327" r="6"/><circle cx="383" cy="397" r="6"/><circle cx="383" cy="467" r="6"/></g>
+    <g fill="var(--body, #cce8f4)" font-size="21">
       <text x="105" y="338">System events</text><text x="105" y="408">Sign-in activity</text><text x="105" y="478">Network records</text>
       <text x="402" y="334">Alert received</text><text x="402" y="404">Evidence reviewed</text><text x="402" y="474">Response planned</text>
       <text x="703" y="330">Preserve evidence</text><text x="703" y="400">Plan isolation</text><text x="703" y="470">Record actions</text>

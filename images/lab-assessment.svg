@@ -1,44 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <style>
+    @media (prefers-color-scheme: light) {
+      :root {
+        --back-start: #f6fbff;
+        --back-end: #dcefff;
+        --glow: #65bcdd;
+        --panel-start: #ffffff;
+        --panel-end: #eaf5fc;
+        --grid-ink: #397fa6;
+        --accents: #006587;
+        --connector: #407f9c;
+        --outline: #78a5bd;
+        --inset: #e4f2fc;
+        --heading: #102543;
+        --divider: #8eafc3;
+        --secondary: #3b526d;
+        --body: #203e54;
+        --high-fill: #fce8ed;
+        --high-border: #bd6b81;
+        --high-text: #892c4c;
+        --medium-fill: #fff3dc;
+        --medium-border: #b68b49;
+        --medium-text: #775116;
+        --low-fill: #e0f4fc;
+        --low-border: #569eba;
+        --low-text: #005775;
+      }
+    }
+  </style>
   <defs>
-    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#102a47"/><stop offset="1" stop-color="#050e1e"/></linearGradient>
-    <radialGradient id="light"><stop stop-color="#1d94b6" stop-opacity=".24"/><stop offset="1" stop-color="#1d94b6" stop-opacity="0"/></radialGradient>
-    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#142e4a"/><stop offset="1" stop-color="#0b1b30"/></linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#83dfff" stroke-opacity=".11"/></pattern>
-    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#69e5ff" opacity=".4"/></pattern>
+    <linearGradient id="back" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="var(--back-start, #102a47)"/><stop offset="1" stop-color="var(--back-end, #050e1e)"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="var(--glow, #1d94b6)" stop-opacity=".24"/><stop offset="1" stop-color="var(--glow, #1d94b6)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="var(--panel-start, #142e4a)"/><stop offset="1" stop-color="var(--panel-end, #0b1b30)"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="var(--grid-ink, #83dfff)" stroke-opacity=".11"/></pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--accents, #69e5ff)" opacity=".4"/></pattern>
   </defs>
   <path fill="url(#back)" d="M0 0h960v600H0z"/>
   <ellipse cx="490" cy="325" rx="510" ry="390" fill="url(#light)"/>
   <path fill="url(#grid)" d="M0 0h960v600H0z"/>
-  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="#56bedb" stroke-opacity=".45" stroke-width="2" fill="none"/>
+  <path d="M28 94V55q0-27 27-27h39m772 0h39q27 0 27 27v39m0 412v39q0 27-27 27h-39m-772 0H55q-27 0-27-27v-39" stroke="var(--connector, #56bedb)" stroke-opacity=".45" stroke-width="2" fill="none"/>
   <path fill="url(#dots)" d="M814 48h94v28h-94zM52 528h88v24H52z"/>
   <g font-family="Inter, Segoe UI, sans-serif">
-    <text x="60" y="72" fill="#77e7ff" font-size="25" font-weight="700" letter-spacing="2">ASSESSMENT WORKBENCH</text>
-    <rect x="60" y="112" width="360" height="388" rx="22" fill="url(#panel)" stroke="#3f87a6" stroke-width="2"/>
-    <rect x="476" y="112" width="424" height="388" rx="22" fill="url(#panel)" stroke="#3f87a6" stroke-width="2"/>
-    <path d="M61 175h358m58 0h422m-480 112h57" fill="none" stroke="#4196b3" stroke-width="2"/>
-    <circle cx="448" cy="287" r="15" fill="#102b44" stroke="#70e5ff" stroke-width="2"/>
-    <path d="M442 287h12m-5-5 5 5-5 5" fill="none" stroke="#70e5ff" stroke-width="2" stroke-linecap="round"/>
-    <g fill="#e2f7ff" font-size="26" font-weight="650"><text x="86" y="154">Lab computer</text><text x="502" y="154">Findings review</text></g>
+    <text x="60" y="72" fill="var(--accents, #77e7ff)" font-size="25" font-weight="700" letter-spacing="2">ASSESSMENT WORKBENCH</text>
+    <rect x="60" y="112" width="360" height="388" rx="22" fill="url(#panel)" stroke="var(--outline, #3f87a6)" stroke-width="2"/>
+    <rect x="476" y="112" width="424" height="388" rx="22" fill="url(#panel)" stroke="var(--outline, #3f87a6)" stroke-width="2"/>
+    <path d="M61 175h358m58 0h422m-480 112h57" fill="none" stroke="var(--connector, #4196b3)" stroke-width="2"/>
+    <circle cx="448" cy="287" r="15" fill="var(--inset, #102b44)" stroke="var(--accents, #70e5ff)" stroke-width="2"/>
+    <path d="M442 287h12m-5-5 5 5-5 5" fill="none" stroke="var(--accents, #70e5ff)" stroke-width="2" stroke-linecap="round"/>
+    <g fill="var(--heading, #e2f7ff)" font-size="26" font-weight="650"><text x="86" y="154">Lab computer</text><text x="502" y="154">Findings review</text></g>
 
-    <rect x="103" y="221" width="273" height="157" rx="14" fill="#09182b" stroke="#60d7f4" stroke-width="3"/>
-    <path d="M103 351h273m-137 27v31m-57 0h114" fill="none" stroke="#60d7f4" stroke-width="3" stroke-linecap="round"/>
-    <path d="M151 252h177M151 331h177" stroke="#2d5b74" stroke-width="2" stroke-dasharray="4 7"/>
-    <path d="M224 271h-16v16m47-16h16v16m0 11v16h-16m-47 0h-16v-16" transform="translate(8 0)" fill="none" stroke="#7cecff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="247" cy="293" r="10" fill="#77e7ff" opacity=".25"/><circle cx="247" cy="293" r="4" fill="#77e7ff"/>
-    <text x="239" y="456" text-anchor="middle" fill="#afd0e2" font-size="22">Authorized lab target</text>
+    <rect x="103" y="221" width="273" height="157" rx="14" fill="var(--inset, #09182b)" stroke="var(--accents, #60d7f4)" stroke-width="3"/>
+    <path d="M103 351h273m-137 27v31m-57 0h114" fill="none" stroke="var(--accents, #60d7f4)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M151 252h177M151 331h177" stroke="var(--divider, #2d5b74)" stroke-width="2" stroke-dasharray="4 7"/>
+    <path d="M224 271h-16v16m47-16h16v16m0 11v16h-16m-47 0h-16v-16" transform="translate(8 0)" fill="none" stroke="var(--accents, #7cecff)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="247" cy="293" r="10" fill="var(--accents, #77e7ff)" opacity=".25"/><circle cx="247" cy="293" r="4" fill="var(--accents, #77e7ff)"/>
+    <text x="239" y="456" text-anchor="middle" fill="var(--secondary, #afd0e2)" font-size="22">Authorized lab target</text>
 
-    <g fill="#0b1b2e" stroke="#315d78">
+    <g fill="var(--inset, #0b1b2e)" stroke="var(--divider, #315d78)">
       <rect x="501" y="199" width="374" height="52" rx="9"/>
       <rect x="501" y="261" width="374" height="52" rx="9"/>
       <rect x="501" y="323" width="374" height="52" rx="9"/>
     </g>
-    <g fill="none" stroke="#74e5ff" stroke-width="2"><rect x="521" y="216" width="17" height="17" rx="4"/><rect x="521" y="278" width="17" height="17" rx="4"/><rect x="521" y="340" width="17" height="17" rx="4"/></g>
-    <g fill="#d7f0fc" font-size="23"><text x="553" y="233">Configuration</text><text x="553" y="295">Software inventory</text><text x="553" y="357">Network exposure</text></g>
-    <text x="502" y="411" fill="#afd0e2" font-size="20">Severity legend</text>
+    <g fill="none" stroke="var(--accents, #74e5ff)" stroke-width="2"><rect x="521" y="216" width="17" height="17" rx="4"/><rect x="521" y="278" width="17" height="17" rx="4"/><rect x="521" y="340" width="17" height="17" rx="4"/></g>
+    <g fill="var(--body, #d7f0fc)" font-size="23"><text x="553" y="233">Configuration</text><text x="553" y="295">Software inventory</text><text x="553" y="357">Network exposure</text></g>
+    <text x="502" y="411" fill="var(--secondary, #afd0e2)" font-size="20">Severity legend</text>
     <g font-size="21" text-anchor="middle">
-      <rect x="502" y="427" width="103" height="43" rx="16" fill="#422637" stroke="#dc899b"/><text x="553" y="455" fill="#ffc8d3">High</text>
-      <rect x="615" y="427" width="145" height="43" rx="16" fill="#392c23" stroke="#cda36a"/><text x="687" y="455" fill="#ffe0a9">Medium</text>
-      <rect x="770" y="427" width="105" height="43" rx="16" fill="#153045" stroke="#64bedc"/><text x="822" y="455" fill="#abedff">Low</text>
+      <rect x="502" y="427" width="103" height="43" rx="16" fill="var(--high-fill, #422637)" stroke="var(--high-border, #dc899b)"/><text x="553" y="455" fill="var(--high-text, #ffc8d3)">High</text>
+      <rect x="615" y="427" width="145" height="43" rx="16" fill="var(--medium-fill, #392c23)" stroke="var(--medium-border, #cda36a)"/><text x="687" y="455" fill="var(--medium-text, #ffe0a9)">Medium</text>
+      <rect x="770" y="427" width="105" height="43" rx="16" fill="var(--low-fill, #153045)" stroke="var(--low-border, #64bedc)"/><text x="822" y="455" fill="var(--low-text, #abedff)">Low</text>
     </g>
   </g>
 </svg>

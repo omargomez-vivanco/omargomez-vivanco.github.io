@@ -296,7 +296,7 @@ function initializeNetworkBackground(canvas) {
 
         const proximity = 1 - screenDistanceSquared / maxScreenDistanceSquared;
         context.globalAlpha = ((first.brightness + second.brightness) / 2) * proximity;
-        context.lineWidth = 0.55 + context.globalAlpha * 0.55;
+        context.lineWidth = 0.85 + context.globalAlpha * 0.65;
         context.shadowBlur = 3 + context.globalAlpha * 3;
         context.beginPath();
         context.moveTo(first.x, first.y);

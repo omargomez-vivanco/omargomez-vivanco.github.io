@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
     <script defer src="project-previews.js"></script>
+    <script type="module" src="trident-hologram.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -83,11 +84,43 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-theme="dark" data-preview-motion>
               <img src="images/scan-before-you-tap.png" width="1180" height="850" alt="QR scanner showing a decoded sample URL and its destination preview" />
               <video data-src="images/scan-before-you-tap.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+              <svg class="preview-overlay preview-dark-scan preview-dark-qr" viewBox="0 0 1180 850" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="preview-dark-qr-brackets">
+                    <rect x="242" y="483" width="191" height="192" />
+                  </clipPath>
+                  <linearGradient id="preview-dark-qr-glow" x2="0" y2="1">
+                    <stop stop-color="#17cbef" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#17dcff" stop-opacity=".7" />
+                    <stop offset="1" stop-color="#17cbef" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#preview-dark-qr-brackets)">
+                  <g class="preview-motion preview-scan">
+                    <rect x="242" y="478" width="191" height="24" fill="url(#preview-dark-qr-glow)" />
+                    <path d="M242 490h191" stroke="#50edff" stroke-width="6" />
+                    <path d="M242 490h191" stroke="#c6faff" stroke-width="2" />
+                  </g>
+                </g>
+              </svg>
             </div>
-            <figcaption>Scanner screenshot showing an example URL decoded from a photo.</figcaption>
+            <div class="project-feature-media" data-preview-theme="light" data-preview-motion>
+              <img src="images/scan-before-you-tap-light.jpg" width="1180" height="850" alt="Light-theme scanner concept showing a QR scan area and its fictional destination preview." loading="lazy" />
+              <svg class="preview-overlay" viewBox="0 0 1180 850" aria-hidden="true" focusable="false">
+                <g class="preview-motion preview-scan">
+                  <path d="M248 335h193" stroke="#27d5ed" stroke-width="10" opacity=".22" />
+                  <path d="M248 335h193" stroke="#007e9d" stroke-width="2.5" />
+                  <circle cx="344.5" cy="335" r="3.5" fill="#007e9d" />
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <span data-preview-theme="dark">Scanner screenshot showing an example URL decoded from a photo.</span>
+              <span data-preview-theme="light">Light-theme concept preview. Fictional demo URL.</span>
+            </figcaption>
           </figure>
         </div>
 
@@ -146,11 +179,30 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-theme="dark">
               <img src="images/soc-triage-workbench.png" width="1265" height="1373" alt="Suspicious sign-in investigation with a sample timeline and analyst handoff panel" loading="lazy" />
               <video data-src="images/soc-triage-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
             </div>
-            <figcaption>Workbench screenshot with sample sign-in events and an example handoff.</figcaption>
+            <div class="project-feature-media" data-preview-theme="light" data-preview-motion>
+              <img src="images/soc-triage-workbench-light.jpg" width="1265" height="1373" alt="Light-theme SOC workbench concept showing the alert queue, sign-in timeline, and analyst handoff." loading="lazy" />
+              <svg class="preview-overlay" viewBox="0 0 1265 1373" aria-hidden="true" focusable="false">
+                <g transform="translate(985 196)">
+                  <g class="preview-motion preview-radar">
+                    <path d="M0 0 0 -96 A96 96 0 0 1 92 -28 Z" fill="#59d8bf" opacity=".3" />
+                    <path d="M0 0 92 -28" stroke="#a2ffec" stroke-width="3" />
+                  </g>
+                  <g fill="#baffef">
+                    <circle class="preview-motion preview-signal" cx="-48" cy="36" r="5" />
+                    <circle class="preview-motion preview-signal" cx="55" cy="-48" r="5" />
+                    <circle class="preview-motion preview-signal" cx="21" cy="57" r="4" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <span data-preview-theme="dark">Workbench screenshot with sample sign-in events and an example handoff.</span>
+              <span data-preview-theme="light">Light-theme concept preview. Sample sign-ins and handoff.</span>
+            </figcaption>
           </figure>
         </div>
 
@@ -209,11 +261,59 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-theme="dark" data-preview-motion>
               <img src="images/mobile-assessment-workbench.png" width="1568" height="790" alt="Android and iOS sample build comparisons showing baseline and retest security settings" loading="lazy" />
               <video data-src="images/mobile-assessment-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+              <svg class="preview-overlay preview-dark-scan preview-dark-phones" viewBox="0 0 1568 790" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="preview-dark-mobile-phones">
+                    <path d="M334 229 380 128Q389 116 411 109L482 95Q516 89 512 112L456 229Z M488 229 537 117Q546 99 569 96L659 90Q697 88 683 119L635 229Z" />
+                  </clipPath>
+                  <mask id="preview-dark-mobile-title" maskUnits="userSpaceOnUse" x="330" y="88" width="360" height="142">
+                    <rect x="330" y="88" width="360" height="142" fill="white" />
+                    <rect x="330" y="124" width="97" height="23" fill="black" />
+                  </mask>
+                  <linearGradient id="preview-dark-mobile-glow" x2="0" y2="1">
+                    <stop stop-color="#91ee21" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#a3ff35" stop-opacity=".68" />
+                    <stop offset="1" stop-color="#91ee21" stop-opacity="0" />
+                  </linearGradient>
+                  <g id="preview-dark-mobile-beam">
+                    <rect x="330" y="83" width="365" height="24" fill="url(#preview-dark-mobile-glow)" />
+                    <path d="M330 95h365" stroke="#abfa48" stroke-width="6" />
+                    <path d="M330 95h365" stroke="#e4ffba" stroke-width="2" />
+                  </g>
+                </defs>
+                <g clip-path="url(#preview-dark-mobile-phones)" mask="url(#preview-dark-mobile-title)">
+                  <use href="#preview-dark-mobile-beam" class="preview-motion preview-scan" />
+                </g>
+                <g transform="translate(786 0)">
+                  <g clip-path="url(#preview-dark-mobile-phones)" mask="url(#preview-dark-mobile-title)">
+                    <use href="#preview-dark-mobile-beam" class="preview-motion preview-scan" />
+                  </g>
+                </g>
+              </svg>
             </div>
-            <figcaption>Workbench screenshot with synthetic Android and iOS build comparisons.</figcaption>
+            <div class="project-feature-media" data-preview-theme="light" data-preview-motion>
+              <img src="images/mobile-assessment-workbench-light.jpg" width="1568" height="790" alt="Light-theme mobile assessment workbench concept showing baseline and retest builds and a selected finding." loading="lazy" />
+              <svg class="preview-overlay preview-phones" viewBox="0 0 1568 790" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="preview-phone-screens">
+                    <path d="M1132 240 1201 130Q1212 118 1295 107Q1321 104 1304 136L1236 240Z M1248 240 1320 113Q1329 100 1461 103Q1497 104 1481 136L1421 240Z" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#preview-phone-screens)">
+                  <g class="preview-motion preview-scan">
+                    <path d="M1120 112h385" stroke="#b7f65a" stroke-width="19" opacity=".26" />
+                    <path d="M1120 112h385" stroke="#bcff62" stroke-width="3.5" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <figcaption>
+              <span data-preview-theme="dark">Workbench screenshot with synthetic Android and iOS build comparisons.</span>
+              <span data-preview-theme="light">Light-theme concept preview. Synthetic build comparison.</span>
+            </figcaption>
           </figure>
         </div>
 
@@ -271,12 +371,28 @@
               <a class="button secondary" href="#trident-details">Project Details</a>
             </div>
           </div>
-          <figure class="project-figure">
-            <div class="project-feature-media">
-              <img src="images/trident-workspace.jpg" width="1440" height="900" alt="TRIDENT public demo showing a fictional case, the scripted J.O.E.Y. assistant, and the Evidence Inspector" loading="lazy" />
-            </div>
-            <figcaption>Public demo screenshot with fictional sample data. <a href="images/trident-demo.png">View TRIDENT concept artwork</a>.</figcaption>
-          </figure>
+          <div>
+            <figure class="project-figure">
+              <div class="project-feature-media">
+                <img src="images/trident-workspace.jpg" width="1440" height="900" alt="TRIDENT public demo showing a fictional case, the scripted J.O.E.Y. assistant, and the Evidence Inspector" loading="lazy" data-preview-theme="dark" />
+                <img src="images/trident-workspace-light.jpg" width="1440" height="900" alt="Light-theme TRIDENT concept showing a fictional case, the J.O.E.Y. assistant, and the Evidence Inspector." loading="lazy" data-preview-theme="light" />
+                <canvas class="preview-hologram" data-trident-hologram aria-hidden="true"></canvas>
+              </div>
+              <figcaption>
+                <span data-preview-theme="dark">Public demo screenshot with fictional sample data.</span>
+                <span data-preview-theme="light">Light-theme concept preview. Fictional sample data.</span>
+              </figcaption>
+            </figure>
+            <details class="project-concept">
+              <summary>View TRIDENT concept artwork</summary>
+              <figure class="project-figure">
+                <div class="project-feature-media">
+                  <img src="images/trident-demo.png" width="1672" height="941" alt="TRIDENT concept artwork showing a cyan-lit command center with an orbital display" loading="lazy" />
+                </div>
+                <figcaption>TRIDENT concept artwork</figcaption>
+              </figure>
+            </details>
+          </div>
         </div>
 
         <div class="container case-study">
@@ -332,8 +448,16 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-motion>
               <img src="images/lab-identity.svg" width="960" height="600" alt="Proxmox host with a Windows Server domain controller connected to Windows 11 and Kali Linux virtual machines and to directory users and groups." loading="lazy" />
+              <svg class="preview-overlay preview-lab" viewBox="0 0 960 600" aria-hidden="true" focusable="false">
+                <path class="preview-motion preview-connection" d="M309 241h50m-50 159h50M601 241h50m-50 159h50" />
+                <g fill="currentColor">
+                  <circle class="preview-motion preview-signal" cx="457" cy="240" r="5" />
+                  <circle class="preview-motion preview-signal" cx="457" cy="278" r="5" />
+                  <circle class="preview-motion preview-signal" cx="457" cy="316" r="5" />
+                </g>
+              </svg>
             </div>
             <figcaption>Concept illustration</figcaption>
           </figure>
@@ -391,8 +515,13 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-motion>
               <img src="images/lab-assessment.svg" width="960" height="600" alt="Lab computer beside a findings review panel with categories for configuration, software inventory, and network exposure, plus a severity legend." loading="lazy" />
+              <svg class="preview-overlay preview-lab" viewBox="0 0 960 600" aria-hidden="true" focusable="false">
+                <path class="preview-motion preview-connection" d="M420 287h56" />
+                <circle class="preview-motion preview-signal" cx="247" cy="293" r="15" fill="none" stroke="currentColor" stroke-width="3" />
+                <circle class="preview-motion preview-signal" cx="448" cy="287" r="19" fill="none" stroke="currentColor" stroke-width="2" />
+              </svg>
             </div>
             <figcaption>Concept illustration</figcaption>
           </figure>
@@ -443,8 +572,16 @@
             </div>
           </div>
           <figure class="project-figure">
-            <div class="project-feature-media">
+            <div class="project-feature-media" data-preview-motion>
               <img src="images/lab-response.svg" width="960" height="600" alt="Simulated alert investigation with event logs, a timeline from alert to response plan, and a containment checklist." loading="lazy" />
+              <svg class="preview-overlay preview-lab" viewBox="0 0 960 600" aria-hidden="true" focusable="false">
+                <path class="preview-motion preview-connection" d="M383 336v54m0 16v54" />
+                <g fill="none" stroke="currentColor" stroke-width="2">
+                  <circle class="preview-motion preview-signal" cx="383" cy="327" r="11" />
+                  <circle class="preview-motion preview-signal" cx="383" cy="397" r="11" />
+                  <circle class="preview-motion preview-signal" cx="383" cy="467" r="11" />
+                </g>
+              </svg>
             </div>
             <figcaption>Concept illustration</figcaption>
           </figure>

@@ -11,7 +11,7 @@
   --shadow: rgb(0 4 13 / 45%);
   --network-dot: #64e8ff;
   --network-dot-alt: #418fff;
-  --network-line: rgb(60 185 255 / 42%);
+  --network-line: rgb(58 216 255 / 64%);
   --network-glow: rgb(23 173 255 / 80%);
   --network-star: 32 195 255;
   --network-star-core: 218 252 255;
@@ -38,7 +38,7 @@
   --shadow: rgb(46 100 160 / 15%);
   --network-dot: #0075b7;
   --network-dot-alt: #3265ce;
-  --network-line: rgb(0 99 174 / 26%);
+  --network-line: rgb(0 105 153 / 54%);
   --network-glow: rgb(0 145 255 / 35%);
   --network-star: 0 108 196;
   --network-star-core: 0 69 143;
@@ -177,7 +177,7 @@ h1 {
 .section-inner { display: grid; gap: 1rem; }
 .section-heading { max-width: 52rem; margin-bottom: .7rem; }
 .section-heading .eyebrow { margin-bottom: .5rem; }
-.muted-section { background: color-mix(in srgb, var(--surface), transparent 38%); }
+.muted-section { background: color-mix(in srgb, var(--surface) 28%, transparent); }
 .project-grid, .skills-layout { display: grid; gap: 1rem; }
 .project-grid { gap: 0; }
 .skills-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -447,6 +447,9 @@ h1 > span, #projects h2 > span { color: var(--accent); }
 .project-feature-copy p { max-width: 60ch; margin-top: .75rem; color: var(--muted); }
 .project-figure { min-width: 0; margin: 0; }
 .project-figure figcaption { margin-top: .55rem; color: var(--muted); font-size: .875rem; }
+.project-concept { margin-top: .3rem; font-size: .875rem; }
+.project-concept summary { color: var(--accent); cursor: pointer; }
+.project-concept .project-figure { margin-top: .6rem; }
 
 .case-study { margin-top: clamp(1.75rem, 4vw, 3rem); }
 .case-study h3 { margin-bottom: .85rem; font-size: 1.4rem; }
@@ -500,7 +503,18 @@ h1 > span, #projects h2 > span { color: var(--accent); }
   box-shadow: 0 1rem 2.5rem var(--shadow);
 }
 
+:root[data-theme="light"] .project-feature-media {
+  border: .375rem solid #e6f1fc;
+  background: #e6f1fc;
+  box-shadow: 0 0 0 1px var(--edge), 0 .6rem 1.5rem rgb(28 65 101 / 14%);
+}
+
 .project-feature-media img { display: block; width: 100%; height: auto; }
+
+:root:not([data-theme="light"]) [data-preview-theme="light"],
+:root[data-theme="light"] [data-preview-theme="dark"] {
+  display: none;
+}
 
 .project-feature-media video {
   position: absolute;
@@ -510,8 +524,75 @@ h1 > span, #projects h2 > span { color: var(--accent); }
   visibility: hidden;
 }
 
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.preview-scan {
+  --scan-travel: 182px;
+  animation: preview-scan-pass 5s ease-in-out infinite;
+}
+.preview-phones .preview-scan { --scan-travel: 125px; }
+.preview-dark-qr .preview-scan { --scan-travel: 178px; }
+.preview-dark-phones .preview-scan { --scan-travel: 129px; }
+.preview-radar { animation: preview-spin 7s linear infinite; }
+.preview-signal { animation: preview-pulse 4s ease-in-out infinite; }
+.preview-signal:nth-of-type(2) { animation-delay: -1.3s; }
+.preview-signal:nth-of-type(3) { animation-delay: -2.6s; }
+
+.preview-hologram {
+  position: absolute;
+  /* Align the canvas to the orb panel in both 1440 × 900 preview images. */
+  top: 64%;
+  left: 18.333333%;
+  width: 46.527778%;
+  height: 36%;
+  border-radius: .45rem;
+  background: radial-gradient(ellipse, #103448, #071a29 80%);
+  pointer-events: none;
+  visibility: hidden;
+}
+.preview-hologram[data-rendered] { visibility: visible; }
+:root[data-theme="light"] .preview-hologram {
+  background: radial-gradient(ellipse, #cdebf4, #eff8fd 78%);
+}
+
+.preview-lab { color: #85ecff; }
+:root[data-theme="light"] .preview-lab { color: #007c9d; }
+.preview-connection {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 9 45;
+  animation: preview-link-pulse 3.5s linear infinite;
+}
+
+@keyframes preview-scan-pass {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--scan-travel)); }
+}
+@keyframes preview-spin { to { transform: rotate(1turn); } }
+@keyframes preview-pulse {
+  0%, 100% { opacity: .28; }
+  50% { opacity: 1; }
+}
+@keyframes preview-link-pulse { to { stroke-dashoffset: -54; } }
+
+.preview-motion { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: no-preference) {
   .project-feature-media video.is-playing { visibility: visible; }
+  .is-preview-animating .preview-motion { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-dark-scan { display: none; }
 }
 
 @media (max-width: 740px) {
