@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Cybersecurity projects by Omar Gomez-Vivanco, including a QR scanner and two analyst workbenches."
+      content="Cybersecurity projects by Omar Gomez-Vivanco, including a QR scanner, analyst workbenches, and the J.O.E.Y. / TRIDENT workspace."
     />
     <title>Projects | Omar Gomez-Vivanco</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,6 +55,19 @@
       <div id="intro" class="projects-heading">
         <div class="container">
           <h1>Projects<span>.</span></h1>
+          <p class="project-attribution">I built the applications below with AI assistance from Codex. The writeups describe the development work, design choices, and checks I can substantiate.</p>
+          <nav aria-label="Jump to a project">
+            <ul class="project-index">
+              <li><a href="#scan-before-you-tap">Scan Before You Tap</a></li>
+              <li><a href="#soc-triage-workbench">SOC Triage Workbench</a></li>
+              <li><a href="#mobile-assessment-workbench">Mobile Assessment Workbench</a></li>
+              <li><a href="#trident">J.O.E.Y. / TRIDENT — Cybersecurity Workspace</a></li>
+              <li><a href="#lab-identity">Proxmox and Active Directory Lab</a></li>
+              <li><a href="#lab-assessment">Lab-Based Vulnerability Assessment</a></li>
+              <li><a href="#lab-response">Incident Response Simulation</a></li>
+            </ul>
+          </nav>
+          <a class="button secondary" href="Omar_Gomez_IT_Resume_Final(2).docx" download>Download résumé (Word)</a>
         </div>
       </div>
 
@@ -62,19 +75,62 @@
         <div class="container project-feature">
           <div class="project-feature-copy">
             <h2 id="scan-before-you-tap">Scan Before You Tap</h2>
-            <h3>What it&rsquo;s for</h3>
-            <p>A mobile-friendly QR scanner that previews the destination before you open it and flags common URL warning signs. Camera scans and uploaded photos are processed on your device.</p>
-            <h3>How it&rsquo;s useful</h3>
-            <p>When you scan a QR code on a parking meter, flyer, or menu, you can inspect the destination and spot obvious warning signs before deciding whether to open it.</p>
+            <p>A mobile-friendly QR scanner that previews the destination before opening a link and flags common URL warning signs.</p>
             <div class="button-row">
-              <a class="button primary" href="https://github.com/omargomez-vivanco/scan-before-you-tap" target="_blank" rel="noreferrer">View on GitHub</a>
-              <a class="button secondary" href="https://omargomez-vivanco.github.io/scan-before-you-tap/" target="_blank" rel="noreferrer">Try the demo</a>
+              <a class="button primary" href="https://omargomez-vivanco.github.io/scan-before-you-tap/" target="_blank" rel="noreferrer">Try Demo</a>
+              <a class="button secondary" href="https://github.com/omargomez-vivanco/scan-before-you-tap" target="_blank" rel="noreferrer">View Code</a>
+              <a class="button secondary" href="#scan-before-you-tap-details">Project Details</a>
             </div>
           </div>
-          <figure class="project-feature-media">
-            <img src="images/scan-before-you-tap.png" width="1180" height="850" alt="QR scanner showing a decoded URL and its destination preview" />
-            <video data-src="images/scan-before-you-tap.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/scan-before-you-tap.png" width="1180" height="850" alt="QR scanner showing a decoded sample URL and its destination preview" />
+              <video data-src="images/scan-before-you-tap.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <figcaption>Scanner screenshot showing an example URL decoded from a photo.</figcaption>
           </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="scan-before-you-tap-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="scan-before-you-tap-workflow">
+            <li>Scan a QR code</li>
+            <li>Decode on-device</li>
+            <li>Review the domain and warnings</li>
+            <li>Choose whether to open</li>
+          </ol>
+
+          <h3 id="scan-before-you-tap-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>QR codes hide their destinations until they are scanned. A familiar-looking name can also appear in the subdomain of an unrelated site.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I built a browser scanner that accepts a camera feed or uploaded photo, highlights the destination domain, and puts opening the link behind a separate action. Camera frames and photos are processed on-device.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>HTML, CSS, JavaScript, Canvas, the browser camera API, jsQR for decoding, and tldts for domain parsing.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I built the scan and review flow around a separate confirmation step. The camera flow stops its stream when the scan finishes, and photo uploads give people a way to use the scanner when camera access is unavailable.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The built-in sample highlights qr-check.example as the destination of a hostname beginning with payments.example.com and disables the open-link action. The screenshot shows a separate example decoded from a photo. Camera and photo test results across devices are still undocumented.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The example illustrates why the interface distinguishes the registrable domain from the rest of the hostname. That distinction gives the person scanning a specific detail to review before opening the link.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>Warnings are based on URL text. Redirects and destination reputation remain outside the check. A next step is to record camera, image-upload, and permission-denial results on representative phones.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -82,19 +138,62 @@
         <div class="container project-feature">
           <div class="project-feature-copy">
             <h2 id="soc-triage-workbench">SOC Triage Workbench</h2>
-            <h3>What it&rsquo;s for</h3>
-            <p>A browser-based workbench for investigating suspicious sign-ins, recording evidence, and previewing or exporting analyst handoffs.</p>
-            <h3>How it&rsquo;s useful</h3>
-            <p>Analysts and students can turn a sign-in alert into an organized investigation and leave a clear record for the next analyst.</p>
+            <p>A browser workbench that turns sign-in events into a review queue and a Markdown handoff.</p>
             <div class="button-row">
-              <a class="button primary" href="https://github.com/omargomez-vivanco/soc-triage-workbench" target="_blank" rel="noreferrer">View on GitHub</a>
-              <a class="button secondary" href="https://omargomez-vivanco.github.io/soc-triage-workbench/" target="_blank" rel="noreferrer">Try the demo</a>
+              <a class="button primary" href="https://omargomez-vivanco.github.io/soc-triage-workbench/" target="_blank" rel="noreferrer">Try Demo</a>
+              <a class="button secondary" href="https://github.com/omargomez-vivanco/soc-triage-workbench" target="_blank" rel="noreferrer">View Code</a>
+              <a class="button secondary" href="#soc-triage-workbench-details">Project Details</a>
             </div>
           </div>
-          <figure class="project-feature-media">
-            <img src="images/soc-triage-workbench.png" width="1265" height="1373" alt="Suspicious sign-in investigation with sample evidence and the analyst handoff panel" loading="lazy" />
-            <video data-src="images/soc-triage-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/soc-triage-workbench.png" width="1265" height="1373" alt="Suspicious sign-in investigation with a sample timeline and analyst handoff panel" loading="lazy" />
+              <video data-src="images/soc-triage-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <figcaption>Workbench screenshot with sample sign-in events and an example handoff.</figcaption>
           </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="soc-triage-workbench-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="soc-triage-workbench-workflow">
+            <li>Load sign-in events</li>
+            <li>Review the alert and timeline</li>
+            <li>Record evidence and notes</li>
+            <li>Preview or export a handoff</li>
+          </ol>
+
+          <h3 id="soc-triage-workbench-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>Sign-in logs can be difficult to review and hand off when the alert, related events, and analyst notes are scattered.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I built a CSV import, an alert queue, related-event filters, analyst notes, evidence selection, and a Markdown handoff preview and export. The checks group events by user and source IP within a 15-minute window.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>HTML, CSS, and JavaScript. The browser parses event CSVs and generates Markdown reports locally.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I built the path from a sign-in alert to an analyst handoff. The interface keeps the related events visible while the analyst chooses evidence and reviews the generated report before downloading it.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The repository includes a sample authentication CSV. The demo exposes alerts for repeated failures and failures followed by a success. The parser checks required columns, timestamps, IP addresses, and allowed results. A broader test record is still undocumented.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The design makes the relationship between a rule match and its supporting events visible. The handoff keeps that evidence together with the analyst’s notes.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>The workbench uses a defined CSV format and rule set. Notes and logs stay in the current tab, so analysts need to export a handoff before closing it. A next step is to document checks for malformed CSVs and time-window boundaries.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -102,19 +201,294 @@
         <div class="container project-feature">
           <div class="project-feature-copy">
             <h2 id="mobile-assessment-workbench">Mobile Assessment Workbench</h2>
-            <h3>What it&rsquo;s for</h3>
-            <p>A Flask workbench for comparing baseline and retest builds of an Android or iOS app, reviewing security settings and log evidence, and exporting Markdown assessment reports.</p>
-            <h3>How it&rsquo;s useful</h3>
-            <p>Reviewers can see which security settings changed between builds and document findings developers can act on.</p>
+            <p>A local Flask dashboard for comparing baseline and retest builds of Android or iOS apps.</p>
             <div class="button-row">
-              <a class="button primary" href="https://github.com/omargomez-vivanco/mobile-assessment-workbench" target="_blank" rel="noreferrer">View on GitHub</a>
-              <a class="button secondary" href="https://omargomez-vivanco.github.io/mobile-assessment-workbench/" target="_blank" rel="noreferrer">Try the demo</a>
+              <a class="button primary" href="https://omargomez-vivanco.github.io/mobile-assessment-workbench/" target="_blank" rel="noreferrer">Try Demo</a>
+              <a class="button secondary" href="https://github.com/omargomez-vivanco/mobile-assessment-workbench" target="_blank" rel="noreferrer">View Code</a>
+              <a class="button secondary" href="#mobile-assessment-workbench-details">Project Details</a>
             </div>
           </div>
-          <figure class="project-feature-media">
-            <img src="images/mobile-assessment-workbench.png" width="1568" height="790" alt="Android and iOS sample build comparisons showing baseline and retest security settings" loading="lazy" />
-            <video data-src="images/mobile-assessment-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/mobile-assessment-workbench.png" width="1568" height="790" alt="Android and iOS sample build comparisons showing baseline and retest security settings" loading="lazy" />
+              <video data-src="images/mobile-assessment-workbench.webm" muted autoplay loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <figcaption>Workbench screenshot with synthetic Android and iOS build comparisons.</figcaption>
           </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="mobile-assessment-workbench-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="mobile-assessment-workbench-workflow">
+            <li>Choose a build pair</li>
+            <li>Compare package declarations</li>
+            <li>Save review and log excerpts</li>
+            <li>Export the Markdown report</li>
+          </ol>
+
+          <h3 id="mobile-assessment-workbench-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>Retesting a mobile app can involve comparing settings and log evidence across two builds. A report needs to show both the changes and the source of each finding.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I built a baseline-versus-retest dashboard that reads selected package metadata, compares settings, calculates SHA-256 package hashes, and records dispositions, remediation, retest status, and attached log excerpts.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>Python, Flask, SQLite, Android APK manifests, iOS IPA Info.plist files, and Markdown. GitHub Pages hosts the generated sample walkthrough.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I built the review around paired evidence. Each comparison identifies where its values came from, and the interface distinguishes an omitted declaration from unavailable metadata. Reports preserve the evidence and review fields together.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The repository’s automated suite covers compiled and text Android manifests, XML and binary iOS plists, missing metadata, archive limits, and import-to-export flows. The synthetic sample report shows a fake token in the baseline log excerpt and its absence in the retest excerpt.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The comparison shows why ‘not declared’ and ‘unavailable’ need distinct labels. An omitted value and unreadable metadata support different conclusions about a build.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>The review is static. Runtime behavior, effective defaults, signing, and resource resolution are outside its scope. Saved details are local plaintext. The public walkthrough uses synthetic builds and reports. A next step is to document runtime corroboration for an authorized test build.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section muted-section" aria-labelledby="trident">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="trident">J.O.E.Y. / TRIDENT — Cybersecurity Workspace</h2>
+            <p>A workspace for case notes, evidence inspection, reports, and local AI assistance from J.O.E.Y. (Joint Oversight Empowering You).</p>
+            <div class="button-row">
+              <a class="button primary" href="https://omargomez-vivanco.github.io/trident-demo/" target="_blank" rel="noreferrer">Try Demo</a>
+              <a class="button secondary" href="https://github.com/omargomez-vivanco/trident-demo" target="_blank" rel="noreferrer">View Code</a>
+              <a class="button secondary" href="#trident-details">Project Details</a>
+            </div>
+          </div>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/trident-workspace.jpg" width="1440" height="900" alt="TRIDENT public demo showing a fictional case, the scripted J.O.E.Y. assistant, and the Evidence Inspector" loading="lazy" />
+            </div>
+            <figcaption>Public demo screenshot with fictional sample data. <a href="images/trident-demo.png">View TRIDENT concept artwork</a>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="trident-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="trident-workflow">
+            <li>Create a case</li>
+            <li>Add evidence</li>
+            <li>Review findings</li>
+            <li>Save notes and reports</li>
+          </ol>
+
+          <h3 id="trident-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>Case notes, screenshots, file checks, and scan reports can be difficult to connect when they live in separate tools. TRIDENT gives that evidence a shared case context.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I built a local case workspace with screenshot OCR, file hashing, Nmap XML imports, case notes, and reports. J.O.E.Y. can answer questions about selected evidence. The public demo uses fictional sample data and scripted responses.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>The local app uses a Python server, SQLite for case storage, Ollama for local AI assistance, and Tesseract for screenshot OCR. The static public demo uses HTML, CSS, and JavaScript on GitHub Pages.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I built the case and evidence workflow with Codex assistance. The local app lets the analyst explicitly select the evidence sent to the assistant. I separated the public demo from the local server and used bundled examples to show the workflow. The local code also handles missing OCR dependencies, OCR timeouts, and invalid XML imports.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>I manually confirmed that the local application extracted screenshot text, correctly answered questions about selected test evidence, and retained saved case notes after refresh. The local repository also includes tests covering scoped assistant context, storage after reopening, report import and export, and unavailable OCR dependencies.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The manual checks focused on three separate outcomes: extracting text, answering from the selected evidence, and retaining saved notes. Treating them as separate checks makes it easier to locate a problem in the workflow.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>Local AI and OCR depend on installed tools, and the public demo’s notes reset after reload. Proposed next steps are to document what happened with low-quality screenshots, unsupported inputs, and questions the selected evidence cannot answer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lab-identity">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="lab-identity">Proxmox and Active Directory Lab</h2>
+            <p>A virtual lab for practicing Windows domain administration.</p>
+            <div class="button-row">
+              <a class="button secondary" href="#lab-identity-details">Project Details</a>
+            </div>
+          </div>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/lab-identity.svg" width="960" height="600" alt="Proxmox host with a Windows Server domain controller connected to Windows 11 and Kali Linux virtual machines and to directory users and groups." loading="lazy" />
+            </div>
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="lab-identity-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="lab-identity-workflow">
+            <li>Set up virtual machines</li>
+            <li>Configure the domain controller</li>
+            <li>Manage users and policies</li>
+          </ol>
+
+          <h3 id="lab-identity-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>I wanted an environment for practicing identity administration and Windows domain configuration.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I built a virtual environment with a Windows Server domain controller, Windows 11 clients, and a Kali Linux host. The documented work includes user management, security groups, and Group Policy.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>Proxmox, Windows Server, Active Directory, Group Policy, Windows 11, and Kali Linux.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I assembled the lab and configured the domain and identity components described in the portfolio.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The portfolio documents the setup. Test procedures and outcomes for domain joins, group access, and policy application are still undocumented.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The documented practice areas were user and group administration and Group Policy. A specific troubleshooting example or lesson is still missing.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>The setup reflects a virtual lab. A next step is to record the lab topology and one verified policy outcome, with a sanitized screenshot if available.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section muted-section" aria-labelledby="lab-assessment">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="lab-assessment">Lab-Based Vulnerability Assessment</h2>
+            <p>Authorized security assessment practice in a controlled lab.</p>
+            <div class="button-row">
+              <a class="button secondary" href="#lab-assessment-details">Project Details</a>
+            </div>
+          </div>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/lab-assessment.svg" width="960" height="600" alt="Lab computer beside a findings review panel with categories for configuration, software inventory, and network exposure, plus a severity legend." loading="lazy" />
+            </div>
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="lab-assessment-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>The lab provides a controlled setting for practicing how to identify and review potential vulnerabilities.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>The portfolio documents an authorized lab assessment using Kali Linux and Nmap.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>Kali Linux and Nmap.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I conducted the lab-based assessment within the authorized environment.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The portfolio records that assessment work took place. The scope, a sanitized finding, and any validation or retest outcomes are still undocumented.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The documented practice area was vulnerability assessment in a controlled environment. A specific lesson from reviewing and validating findings is still missing.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>The available description covers lab practice. A next step is to add the approved scope, a sanitized result, and the steps used to verify it, once those details are available.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lab-response">
+        <div class="container project-feature">
+          <div class="project-feature-copy">
+            <h2 id="lab-response">Incident Response Simulation</h2>
+            <p>A virtual-machine exercise for practicing incident diagnosis, investigation, and response planning.</p>
+            <div class="button-row">
+              <a class="button secondary" href="#lab-response-details">Project Details</a>
+            </div>
+          </div>
+          <figure class="project-figure">
+            <div class="project-feature-media">
+              <img src="images/lab-response.svg" width="960" height="600" alt="Simulated alert investigation with event logs, a timeline from alert to response plan, and a containment checklist." loading="lazy" />
+            </div>
+            <figcaption>Concept illustration</figcaption>
+          </figure>
+        </div>
+
+        <div class="container case-study">
+          <h3 id="lab-response-workflow">Workflow</h3>
+          <ol class="project-workflow" aria-labelledby="lab-response-workflow">
+            <li>Simulate a scenario</li>
+            <li>Investigate what happened</li>
+            <li>Plan a response</li>
+          </ol>
+
+          <h3 id="lab-response-details" tabindex="-1">Project details</h3>
+          <div class="case-study-grid">
+            <div>
+              <h4>The problem</h4>
+              <p>The exercise provides a setting for practicing how to move from an incident symptom to an investigation and response plan.</p>
+            </div>
+            <div>
+              <h4>What I built</h4>
+              <p>I used virtual machines to simulate incident response scenarios.</p>
+            </div>
+            <div>
+              <h4>Tools and technologies</h4>
+              <p>Virtual machines. The scenario-specific tools and operating systems are still undocumented.</p>
+            </div>
+            <div>
+              <h4>My contribution</h4>
+              <p>I simulated scenarios and practiced diagnosis, investigation, and response planning.</p>
+            </div>
+            <div>
+              <h4>Testing and results</h4>
+              <p>The portfolio documents the simulation. The scenario, evidence reviewed, and outcome are still undocumented.</p>
+            </div>
+            <div>
+              <h4>What I learned</h4>
+              <p>The documented practice areas were diagnosis, investigation, and response planning. A specific lesson from an exercise is still missing.</p>
+            </div>
+            <div>
+              <h4>Current limitations and next steps</h4>
+              <p>The documented work covers simulations. A next step is to add one sanitized scenario, a response decision, and how the result was checked.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
